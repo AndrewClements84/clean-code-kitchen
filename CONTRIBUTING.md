@@ -9,6 +9,10 @@ Keep the kitchen approachable. Prefer a small, understandable change over a new 
 5. For changes affecting learner interactions or layout, run `npm run test:e2e` and review both themes at desktop and mobile sizes.
 6. Open a pull request explaining the learner-facing change and the checks performed.
 
+`main` requires a pull request, an up-to-date branch, passing **Build, tests, and accessibility** checks, resolved review conversations, and linear history. These rules also apply to administrators. Force pushes and branch deletion are blocked. Peer approval is optional so the repository owner can maintain the project independently.
+
+TypeScript is currently pinned to 6.0.3 because `typescript-eslint` 8.74.0 requires TypeScript below 6.1. Dependabot temporarily ignores the incompatible TypeScript 7 release line. Revisit that exception when upgrading the compiler and lint tooling together; do not bypass peer dependency validation with `--force` or `--legacy-peer-deps`.
+
 ## Content standards
 
 - Define a principle accurately before using an analogy.

@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint 8.74 requires TypeScript <6.1; revisit with compatible tooling.
+      - dependency-name: typescript
+        versions: ['>=7.0.0 <8.0.0']
     groups:
       development:
         dependency-type: development

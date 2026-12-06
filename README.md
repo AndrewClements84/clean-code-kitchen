@@ -4,9 +4,9 @@
 
 A welcoming, interactive introduction to SOLID for students and junior developers. Refactor a pizza shop one principle at a time, then test your understanding in a different domain.
 
-![Clean Code Kitchen in its light theme](docs/images/kitchen-light.jpg)
+![Clean Code Kitchen — neon dark theme with an interactive before-and-after TypeScript example](docs/images/kitchen-preview.jpg)
 
-See the [dark theme](docs/images/kitchen-dark.jpg) and [mobile layout](docs/images/kitchen-mobile.jpg).
+See the full [dark theme](docs/images/kitchen-dark.jpg), [light theme](docs/images/kitchen-light.jpg), and [mobile layout](docs/images/kitchen-mobile.jpg).
 
 Built with **React, TypeScript, Tailwind CSS, and Vite**. The application is static: no backend, accounts, API keys, analytics, or external API dependency.
 
