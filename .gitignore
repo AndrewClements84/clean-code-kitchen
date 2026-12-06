@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.sites-local/
+.codex/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+.openai/.cache/
