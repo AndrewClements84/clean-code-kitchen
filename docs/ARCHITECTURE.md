@@ -20,7 +20,7 @@ A free-form executable editor would require a different execution boundary, reso
 
 ## Presentation and assets
 
-The stylesheet uses semantic CSS variables for both themes and Tailwind v4 utility classes for simple layout. Decorative pizza art is an original local SVG, not an external image request. DM Sans is self-hosted. Reference pages reuse the same source content as lessons.
+The stylesheet uses semantic CSS variables for both themes and Tailwind v4 utility classes for simple layout. The visual direction uses near-black surfaces, violet/cyan accents, geometric Sora headings, a light counterpart, and an interactive before/after code preview. Sora and DM Sans are self-hosted. Reference pages reuse the same source content as lessons. Mobile navigation uses a drawer; desktop uses a top navigation bar.
 
 ## Future courses
 

@@ -183,12 +183,56 @@ test('mobile navigation hides unused links and contains keyboard focus', async (
   await expect(page.getByRole('link', { name: 'Recipe book', exact: true })).not.toBeVisible();
   const trigger = page.getByRole('button', { name: 'Open navigation', exact: true });
   await trigger.click();
-  await expect(page.getByRole('link', { name: 'clean code kitchen.' })).toBeFocused();
+  await expect(
+    page
+      .getByRole('complementary', { name: 'Learning kitchen navigation' })
+      .getByRole('link', { name: 'clean code kitchen.' }),
+  ).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('button', { name: 'Make yourself comfortable' })).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'clean code kitchen.' })).toBeFocused();
+  await expect(
+    page
+      .getByRole('complementary', { name: 'Learning kitchen navigation' })
+      .getByRole('link', { name: 'clean code kitchen.' }),
+  ).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
   await expect(page.getByRole('link', { name: 'Recipe book', exact: true })).not.toBeVisible();
+});
+
+test('the before and after preview changes code and explains the refactor', async ({ page }) => {
+  await page.goto('/');
+  const preview = page.getByRole('region', { name: 'Interactive refactoring preview' });
+  await expect(preview.getByRole('button', { name: 'Before', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await preview.getByRole('button', { name: 'After', exact: true }).click();
+  await expect(preview.getByRole('button', { name: 'After', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(preview.getByRole('heading')).toContainText('A little separation.');
+  await expect(preview.locator('pre')).toContainText('formatReceipt(total)');
+  await preview.getByRole('button', { name: 'Before', exact: true }).click();
+  await expect(preview.locator('pre')).toContainText('class PizzaShop');
+});
+
+test('reported desktop width and responsive breakpoints fit with larger text', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Desktop resizing covers all breakpoints');
+  await page.addInitScript(() => {
+    localStorage.setItem('cck.preferences.v1', JSON.stringify({ theme: 'dark', largeText: true }));
+  });
+  for (const width of [360, 390, 580, 760, 761, 891, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+      'overflow at ' + width + 'px with larger text',
+    ).toBe(false);
+  }
 });

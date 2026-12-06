@@ -79,7 +79,7 @@ export function App() {
         .querySelector('meta[name="theme-color"]')
         ?.setAttribute(
           'content',
-          document.documentElement.dataset.theme === 'dark' ? '#1c211e' : '#faf9f6',
+          document.documentElement.dataset.theme === 'dark' ? '#0e0c15' : '#f7f6fc',
         );
     };
     apply();
@@ -252,7 +252,10 @@ export function App() {
             ref={settingsTrigger}
             type="button"
             className="accessibility-button"
-            onClick={() => setSettingsOpen(true)}
+            onClick={(event) => {
+              settingsTrigger.current = event.currentTarget;
+              setSettingsOpen(true);
+            }}
           >
             <Accessibility size={18} />
             Make yourself comfortable
@@ -284,23 +287,59 @@ export function App() {
             >
               <Menu size={23} />
             </button>
-            <span className="breadcrumb">
-              The kitchen <span>/</span>{' '}
-              <strong>
-                {currentLesson?.title ??
-                  (route.page === 'recipes'
-                    ? 'Recipe book'
-                    : route.page === 'notes'
-                      ? 'Kitchen notes'
-                      : 'Welcome, chef')}
-              </strong>
-            </span>
+            <a href="#home" className="brand header-brand">
+              <span className="brand-icon">
+                <ChefHat size={23} strokeWidth={1.7} />
+              </span>
+              <span>
+                clean code{' '}
+                <span className="brand-second">
+                  kitchen<span className="brand-dot">.</span>
+                </span>
+              </span>
+            </a>
           </div>
+          <nav className="top-nav" aria-label="Main navigation">
+            <a
+              href="#home"
+              className={route.page === 'home' || route.page === 'lesson' ? 'active' : ''}
+              aria-current={route.page === 'home' ? 'page' : undefined}
+            >
+              Learn
+            </a>
+            <a
+              href="#recipes"
+              className={route.page === 'recipes' ? 'active' : ''}
+              aria-current={route.page === 'recipes' ? 'page' : undefined}
+            >
+              Recipe book
+            </a>
+            <a
+              href="#notes"
+              className={route.page === 'notes' ? 'active' : ''}
+              aria-current={route.page === 'notes' ? 'page' : undefined}
+            >
+              My notes
+            </a>
+          </nav>
           <div className="topbar-actions">
-            <span className="self-paced">
-              <span />
-              At your own pace
+            <span
+              className="header-progress"
+              aria-label={completed.length + ' of 5 lessons completed'}
+            >
+              <span>{completed.length}</span> / 5 completed
             </span>
+            <button
+              type="button"
+              className="desktop-settings icon-button"
+              aria-label="Make yourself comfortable"
+              onClick={(event) => {
+                settingsTrigger.current = event.currentTarget;
+                setSettingsOpen(true);
+              }}
+            >
+              <Accessibility size={19} />
+            </button>
             <label className="theme-picker">
               {preferences.theme === 'system' ? (
                 <Monitor size={16} />
@@ -324,6 +363,23 @@ export function App() {
             </label>
           </div>
         </header>
+        {currentLesson && (
+          <nav className="lesson-quick-nav page-width" aria-label="Course navigation">
+            {lessons.map((lesson) => (
+              <a
+                key={lesson.id}
+                href={'#lesson/' + lesson.id}
+                className={currentLesson.id === lesson.id ? 'active' : ''}
+                aria-current={currentLesson.id === lesson.id ? 'page' : undefined}
+              >
+                <span>
+                  {completed.includes(lesson.id) ? <Check size={13} /> : lesson.id.toUpperCase()}
+                </span>
+                <span>{lesson.title}</span>
+              </a>
+            ))}
+          </nav>
+        )}
         {storageFailed && (
           <div role="status" className="storage-notice">
             Your browser could not save this change. You can keep learning, but it may be lost when

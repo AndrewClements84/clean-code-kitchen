@@ -80,7 +80,7 @@ src/
   workshop.ts      # Bounded simulations and explicit design checks
   storage.ts       # Validated, versioned browser persistence
   CodeBlock.tsx    # Syntax-coloured text and copy controls
-  PizzaArt.tsx     # Original decorative SVG artwork
+  RefactorPreview.tsx # Interactive before/after example
 tests/             # Browser and accessibility tests
 docs/              # Architecture and lesson authoring guidance
 ```
